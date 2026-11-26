@@ -1,0 +1,19 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="31" height="13" viewBox="0 0 31 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Frame 2147225900" filter="url(#filter0_d_0_376)">
+<circle id="Ellipse 4776" cx="6.5" cy="6.5" r="2.5" fill="#FF5842"/>
+<circle id="Ellipse 4777" cx="15.5" cy="6.5" r="2.5" fill="white"/>
+<circle id="Ellipse 4778" cx="24.5" cy="6.5" r="2.5" fill="white"/>
+</g>
+<defs>
+<filter id="filter0_d_0_376" x="0" y="0" width="31" height="13" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="2"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.145098 0 0 0 0 0.14902 0 0 0 0 0.152941 0 0 0 0.3 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_376"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_376" result="shape"/>
+</filter>
+</defs>
+</svg>

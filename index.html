@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Waruru</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="app">
+
+        <!-- ① Status Bar -->
+        <div class="status-bar">
+          <span class="status-time">9:30</span>
+          <img class="status-icons" src="assets/icons/icon-status.svg" alt="">
+        </div>
+
+        <!-- ② App Bar -->
+        <div class="app-bar">
+          <span class="app-title">홈</span>
+          <div class="notification-btn">
+            <img src="assets/icons/icon-bell.svg" alt="알림">
+            <span class="notification-dot"></span>
+          </div>
+        </div>
+
+        <!-- ③ Scroll Content (Home Screen) -->
+        <div class="scroll-content" id="screen-home">
+          <div class="sections-container">
+
+            <!-- ── 이달의 추천 콘텐츠 ───────────────────── -->
+            <section class="content-section">
+              <div class="page-title">
+                <div class="page-title-row">
+                  <h2 class="section-title">이달의 추천 콘텐츠</h2>
+                </div>
+                <span class="section-subtitle">현재 35명이 기록을 작성했어요</span>
+              </div>
+              <div class="section-body">
+                <div class="recommended-wrap">
+                  <div class="recommended-card">
+                    <!-- Main Concert Image -->
+                    <div class="recommended-img-wrap">
+                      <img class="main-img" src="assets/images/banner-main.png" alt="제55회 라이브클럽데이">
+                      <img class="overlay-img" src="assets/images/banner-overlay.png" alt="">
+                      <div class="slider-dots">
+                        <img src="assets/icons/icon-slider-dots.svg" alt="">
+                      </div>
+                    </div>
+                    <!-- Card Info -->
+                    <div class="card-info-text">
+                      <p class="card-main-title">제55회 라이브클럽데이X트랙제로 Alive</p>
+                      <div class="card-caption-row">
+                        <span class="badge badge-red">
+                          <img src="assets/icons/icon-star-badge.svg" alt="" style="width:14px;height:14px;">
+                          <span>콘서트</span>
+                        </span>
+                        <span class="rating">
+                          <img src="assets/icons/icon-star.svg" alt="">
+                          <span>4.3</span>
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- ── 참여 중인 기록 ─────────────────────── -->
+            <section class="content-section">
+              <div class="page-title">
+                <div class="page-title-row">
+                  <h2 class="section-title">참여 중인 기록</h2>
+                  <div class="arrow-btn">
+                    <img class="arrow-icon" src="assets/icons/icon-arrow.svg" alt="">
+                  </div>
+                </div>
+              </div>
+              <div class="section-body">
+                <div class="card-list-h">
+
+                  <!-- Card 1 (active) -->
+                  <div class="card-writing">
+                    <div class="card-box">
+                      <div class="card-img-side">
+                        <img src="assets/images/card-writing.png" alt="">
+                      </div>
+                      <div class="card-text-side">
+                        <div class="card-texts">
+                          <p class="card-t-title">Title</p>
+                          <p class="card-t-body">Body</p>
+                        </div>
+                        <div class="card-btn-row">
+                          <div class="call-btn">
+                            <img src="assets/icons/icon-phone.svg" alt="">
+                            <span>통화 이어하기</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Card 2 (faded) -->
+                  <div class="card-writing faded">
+                    <div class="card-box">
+                      <div class="card-img-side">
+                        <img src="assets/images/img-default.png" alt="">
+                      </div>
+                      <div class="card-text-side">
+                        <div class="card-texts">
+                          <p class="card-t-title">Title</p>
+                          <p class="card-t-body">Body</p>
+                        </div>
+                        <div class="card-btn-row">
+                          <div class="call-btn">
+                            <span>통화 이어하기</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </section>
+
+            <!-- ── 최신 콘텐츠 기록 모아보기 ────────────── -->
+            <section class="content-section">
+              <div class="page-title">
+                <div class="page-title-row">
+                  <h2 class="section-title">최신 콘텐츠 기록 모아보기</h2>
+                  <div class="arrow-btn">
+                    <img class="arrow-icon" src="assets/icons/icon-arrow.svg" alt="">
+                  </div>
+                </div>
+              </div>
+              <div class="section-body">
+                <div class="card-list-h">
+
+                  <div class="thumb-card">
+                    <div class="thumb-img-wrap">
+                      <img src="assets/images/dmz.png" alt="DMZ 피스트레인">
+                    </div>
+                    <div class="thumb-texts">
+                      <p class="thumb-title">DMZ 피스트레...</p>
+                      <p class="thumb-genre">콘서트</p>
+                    </div>
+                  </div>
+
+                  <div class="thumb-card">
+                    <div class="thumb-img-wrap">
+                      <img src="assets/images/peak.png" alt="PEAK FESTIVAL">
+                    </div>
+                    <div class="thumb-texts">
+                      <p class="thumb-title">PEAK FESTIV...</p>
+                      <p class="thumb-genre">콘서트</p>
+                    </div>
+                  </div>
+
+                  <div class="thumb-card">
+                    <div class="thumb-img-wrap">
+                      <img src="assets/images/ha-hyunsang.png" alt="HA HYUNSANG">
+                    </div>
+                    <div class="thumb-texts">
+                      <p class="thumb-title">2026 HA HYUNSANG...</p>
+                      <p class="thumb-genre">콘서트</p>
+                    </div>
+                  </div>
+
+                  <div class="thumb-card">
+                    <div class="thumb-img-wrap">
+                      <img src="assets/images/ha-hyunsang.png" alt="">
+                      <img src="assets/images/ha-hyunsang2.png" alt="" style="z-index:1;">
+                    </div>
+                    <div class="thumb-texts">
+                      <p class="thumb-title">2026 HA HY...</p>
+                      <p class="thumb-genre">콘서트</p>
+                    </div>
+                  </div>
+
+                  <div class="thumb-card">
+                    <div class="thumb-img-wrap">
+                      <img src="assets/images/ha-hyunsang.png" alt="">
+                    </div>
+                    <div class="thumb-texts">
+                      <p class="thumb-title">2026 HA HYUNSANG...</p>
+                      <p class="thumb-genre">콘서트</p>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </section>
+
+            <!-- ── 공동기록 초대장 ─────────────────────── -->
+            <section class="content-section">
+              <div class="page-title">
+                <div class="page-title-row">
+                  <h2 class="section-title">공동기록 초대장</h2>
+                  <div class="arrow-btn">
+                    <img class="arrow-icon" src="assets/icons/icon-arrow.svg" alt="">
+                  </div>
+                </div>
+              </div>
+              <div class="section-body">
+                <div class="card-list-h">
+
+                  <!-- Invite Card 1 -->
+                  <div class="invite-card">
+                    <div class="user-profile-row">
+                      <img src="assets/icons/icon-user-default.svg" alt="">
+                      <span class="user-name">형우와이프</span>
+                      <span class="invite-msg">님이 공동기록에 초대했어요!</span>
+                    </div>
+                    <div class="card-box">
+                      <div class="card-img-side bg-only"></div>
+                      <div class="card-text-side">
+                        <div class="card-texts">
+                          <p class="card-t-title">Title</p>
+                          <p class="card-t-body">Body</p>
+                          <p class="card-t-caption">Caption</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Invite Card 2 -->
+                  <div class="invite-card">
+                    <div class="user-profile-row">
+                      <img src="assets/icons/icon-user-default.svg" alt="">
+                      <span class="user-name">Nickname</span>
+                      <span class="invite-msg">님이 공동기록에 초대했어요!</span>
+                    </div>
+                    <div class="card-box">
+                      <div class="card-img-side bg-only"></div>
+                      <div class="card-text-side">
+                        <div class="card-texts">
+                          <p class="card-t-title">Title</p>
+                          <p class="card-t-body">Body</p>
+                          <p class="card-t-caption">Caption</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </section>
+
+            <!-- ── 최근 기록 작품별 모아보기 ─────────────── -->
+            <section class="content-section">
+              <div class="page-title">
+                <div class="page-title-row">
+                  <h2 class="section-title">최근 기록 작품별 모아보기</h2>
+                  <div class="arrow-btn">
+                    <img class="arrow-icon" src="assets/icons/icon-arrow.svg" alt="">
+                  </div>
+                </div>
+              </div>
+              <div class="section-body">
+                <div class="card-list-h">
+
+                  <div class="thumb-card">
+                    <div class="thumb-img-wrap">
+                      <img src="assets/images/dmz.png" alt="DMZ">
+                    </div>
+                    <div class="thumb-texts">
+                      <p class="thumb-title">DMZ 피스트레...</p>
+                      <p class="thumb-genre">콘서트</p>
+                    </div>
+                  </div>
+
+                  <div class="thumb-card">
+                    <div class="thumb-img-wrap">
+                      <img src="assets/images/peak.png" alt="PEAK">
+                    </div>
+                    <div class="thumb-texts">
+                      <p class="thumb-title">PEAK FESTIV...</p>
+                      <p class="thumb-genre">콘서트</p>
+                    </div>
+                  </div>
+
+                  <div class="thumb-card">
+                    <div class="thumb-img-wrap">
+                      <img src="assets/images/ha-hyunsang.png" alt="">
+                    </div>
+                    <div class="thumb-texts">
+                      <p class="thumb-title">2026 HA HYUNSANG...</p>
+                      <p class="thumb-genre">콘서트</p>
+                    </div>
+                  </div>
+
+                  <div class="thumb-card">
+                    <div class="thumb-img-wrap">
+                      <img src="assets/images/ha-hyunsang.png" alt="">
+                    </div>
+                    <div class="thumb-texts">
+                      <p class="thumb-title">2026 HA HY...</p>
+                      <p class="thumb-genre">콘서트</p>
+                    </div>
+                  </div>
+
+                  <div class="thumb-card">
+                    <div class="thumb-img-wrap">
+                      <img src="assets/images/ha-hyunsang.png" alt="">
+                    </div>
+                    <div class="thumb-texts">
+                      <p class="thumb-title">2026 HA HYUNSANG...</p>
+                      <p class="thumb-genre">콘서트</p>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </section>
+
+            <!-- ── 인기 콘텐츠 기록 모아보기 ─────────────── -->
+            <section class="content-section">
+              <div class="page-title">
+                <div class="page-title-row">
+                  <h2 class="section-title">인기 콘텐츠 기록 모아보기</h2>
+                  <div class="arrow-btn">
+                    <img class="arrow-icon" src="assets/icons/icon-arrow.svg" alt="">
+                  </div>
+                </div>
+              </div>
+              <div class="section-body">
+                <div class="card-list-h">
+
+                  <div class="thumb-card">
+                    <div class="thumb-img-wrap">
+                      <img src="assets/images/peak.png" alt="">
+                      <img src="assets/images/jjangu.png" alt="짱구" style="z-index:1;">
+                    </div>
+                    <div class="thumb-texts">
+                      <p class="thumb-title">신차원! 짱구는 못말려 더 무비 초...</p>
+                      <p class="thumb-genre">영화</p>
+                    </div>
+                  </div>
+
+                  <div class="thumb-card">
+                    <div class="thumb-img-wrap">
+                      <img src="assets/images/yumi.png" alt="유미의 세포들">
+                    </div>
+                    <div class="thumb-texts">
+                      <p class="thumb-title">유미의 세포들</p>
+                      <p class="thumb-genre">시리즈</p>
+                    </div>
+                  </div>
+
+                  <div class="thumb-card">
+                    <div class="thumb-img-wrap">
+                      <img src="assets/images/inside-out.png" alt="인사이드 아웃">
+                    </div>
+                    <div class="thumb-texts">
+                      <p class="thumb-title">인사이드 아웃</p>
+                      <p class="thumb-genre">영화</p>
+                    </div>
+                  </div>
+
+                  <div class="thumb-card">
+                    <div class="thumb-img-wrap">
+                      <img src="assets/images/dmz.png" alt="">
+                      <img src="assets/images/wolf-children.png" alt="늑대아이" style="z-index:1;">
+                    </div>
+                    <div class="thumb-texts">
+                      <p class="thumb-title">늑대아이</p>
+                      <p class="thumb-genre">애니메이션</p>
+                    </div>
+                  </div>
+
+                  <div class="thumb-card">
+                    <div class="thumb-img-wrap">
+                      <img src="assets/images/yumi.png" alt="유미의 세포들">
+                    </div>
+                    <div class="thumb-texts">
+                      <p class="thumb-title">유미의 세포들</p>
+                      <p class="thumb-genre">드라마</p>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </section>
+
+            <!-- ── CTA: 더 많은 후기가 궁금하신가요? ───── -->
+            <div class="content-cta">
+              <p class="cta-text">더 많은 후기가 궁금하신가요?</p>
+              <button class="cta-btn">타임라인으로 보기</button>
+            </div>
+
+          </div><!-- /sections-container -->
+
+          <!-- Bottom spacer (bottom-nav + gesture-bar 높이만큼) -->
+          <div style="height: 20px;"></div>
+
+        </div><!-- /scroll-content #screen-home -->
+
+        <!-- ④ Bottom Navigation -->
+        <div class="bottom-nav">
+          <div class="tab-item">
+            <div class="tab-icon">
+              <img src="assets/icons/icon-home.svg" alt="홈">
+            </div>
+            <span class="tab-label active">홈</span>
+          </div>
+          <div class="tab-item">
+            <div class="tab-icon">
+              <img src="assets/icons/icon-search.svg" alt="검색">
+            </div>
+            <span class="tab-label">검색</span>
+          </div>
+          <div class="tab-item">
+            <div class="tab-icon">
+              <img src="assets/icons/icon-write.svg" alt="작성하기">
+            </div>
+            <span class="tab-label">작성하기</span>
+          </div>
+          <div class="tab-item">
+            <div class="tab-icon">
+              <img src="assets/icons/icon-timeline.svg" alt="타임라인">
+            </div>
+            <span class="tab-label">타임라인</span>
+          </div>
+          <div class="tab-item">
+            <div class="tab-icon tab-icon-profile">
+              <img src="assets/icons/icon-profile.svg" alt="My">
+            </div>
+            <span class="tab-label">My</span>
+          </div>
+        </div>
+
+        <!-- ⑤ Gesture Bar -->
+        <div class="gesture-bar">
+          <div class="gesture-handle"></div>
+        </div>
+
+  </div><!-- /app -->
+
+  <script src="js/app.js"></script>
+</body>
+</html>

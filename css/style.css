@@ -1,0 +1,602 @@
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css');
+
+/* ─── Design Tokens ─────────────────────────────────── */
+:root {
+  --color-bg-default: #ffffff;
+  --color-bg-subtle: #f3f3f4;
+  --color-bg-action-primary: #252627;
+  --color-bg-label-red: #ffefed;
+  --color-text-default: #252627;
+  --color-text-strong: #0e0e0e;
+  --color-text-subtle: #535354;
+  --color-text-muted: #9ea0a2;
+  --color-text-disabled: #b9b9ba;
+  --color-text-label-red: #ff5842;
+  --color-text-on-action: #ffffff;
+  --color-text-primary: #252627;
+  --color-text-secondary: #696a6c;
+  --color-stroke-default: #e8eaec;
+}
+
+/* ─── Reset ──────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+button { border: none; cursor: pointer; background: none; }
+img { display: block; }
+
+/* ─── Page / Full Screen ─────────────────────────────── */
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--color-bg-default);
+}
+
+/* ─── App Container ──────────────────────────────────── */
+.app {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg-default);
+}
+
+/* ─── Status Bar (44px with notch area) ─────────────── */
+.status-bar {
+  height: 44px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 24px 8px;
+  background: var(--color-bg-default);
+  flex-shrink: 0;
+  position: relative;
+  z-index: 10;
+}
+
+.status-time {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-default);
+  letter-spacing: 0.01em;
+  line-height: 1;
+}
+
+.status-icons {
+  height: 10px;
+  width: auto;
+}
+
+/* ─── App Bar ────────────────────────────────────────── */
+.app-bar {
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  background: var(--color-bg-default);
+  flex-shrink: 0;
+}
+
+.app-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-text-default);
+  line-height: 1.2;
+}
+
+.notification-btn {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.notification-btn img {
+  width: 100%;
+  height: 100%;
+}
+
+.notification-dot {
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 6px;
+  height: 6px;
+  background: #ff5842;
+  border-radius: 50%;
+}
+
+/* ─── Scrollable Content Area ───────────────────────── */
+.scroll-content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.scroll-content::-webkit-scrollbar { display: none; }
+
+/* ─── Sections ───────────────────────────────────────── */
+.sections-container {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding-bottom: 0;
+}
+
+.content-section {
+  width: 100%;
+}
+
+/* Page Title */
+.page-title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 8px 8px 16px;
+  background: var(--color-bg-default);
+  width: 100%;
+}
+
+.page-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-text-strong);
+  line-height: 1.4;
+  flex: 1;
+}
+
+.section-subtitle {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--color-text-subtle);
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.arrow-btn {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.arrow-icon {
+  width: 7px;
+  height: 14px;
+  transform: rotate(-90deg);
+}
+
+/* Section Body */
+.section-body {
+  padding: 8px 0;
+  overflow: hidden;
+}
+
+/* ─── Recommended (이달의 추천) Card ───────────────── */
+.recommended-wrap {
+  padding: 0 16px;
+}
+
+.recommended-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 328px;
+}
+
+.recommended-img-wrap {
+  position: relative;
+  width: 328px;
+  aspect-ratio: 328 / 442;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.recommended-img-wrap img.main-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.recommended-img-wrap img.overlay-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 107.23%;
+  top: -0.03%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.slider-dots {
+  position: absolute;
+  bottom: 13px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 23px;
+  height: 5px;
+}
+
+.slider-dots img { width: 100%; height: 100%; }
+
+.card-info-text {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card-main-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-text-default);
+  line-height: 1.4;
+}
+
+.card-caption-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.badge-red {
+  background: var(--color-bg-label-red);
+}
+
+.badge-red span {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--color-text-label-red);
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.rating {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 4px;
+  background: var(--color-bg-subtle);
+  border-radius: 4px;
+  gap: 2px;
+}
+
+.rating img { width: 18px; height: 18px; }
+
+.rating span {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--color-text-subtle);
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+/* ─── Horizontal Card List (scrollable) ─────────────── */
+.card-list-h {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 0 16px;
+  scrollbar-width: none;
+  align-items: flex-start;
+}
+
+.card-list-h::-webkit-scrollbar { display: none; }
+
+.card-list-h::after {
+  content: '';
+  flex-shrink: 0;
+  width: 8px;
+}
+
+/* ─── Writing / Participation Card (card_info_invite) ── */
+.card-writing {
+  flex-shrink: 0;
+  width: 316px;
+}
+
+.card-writing.faded { opacity: 0.2; }
+
+.card-box {
+  display: flex;
+  align-items: stretch;
+  height: 114px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--color-stroke-default);
+}
+
+.card-img-side {
+  width: 86px;
+  flex-shrink: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.card-img-side img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-img-side.bg-only {
+  background: var(--color-bg-subtle);
+}
+
+.card-text-side {
+  flex: 1;
+  background: var(--color-bg-default);
+  padding: 16px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card-texts {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.card-t-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-default);
+  line-height: 1.4;
+  width: 180px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-t-body {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--color-text-subtle);
+  line-height: 1.4;
+  width: 180px;
+}
+
+.card-t-caption {
+  font-size: 12px;
+  font-weight: 300;
+  color: var(--color-text-muted);
+  line-height: 1.4;
+}
+
+.card-btn-row {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.call-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-text-label-red);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.call-btn img { width: 18px; height: 18px; }
+
+/* ─── Thumbnail Card ─────────────────────────────────── */
+.thumb-card {
+  flex-shrink: 0;
+  width: 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.thumb-img-wrap {
+  position: relative;
+  width: 100px;
+  aspect-ratio: 3 / 4;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--color-stroke-default);
+}
+
+.thumb-img-wrap img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.thumb-texts {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.thumb-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  width: 100%;
+}
+
+.thumb-genre {
+  font-size: 12px;
+  font-weight: 300;
+  color: var(--color-text-secondary);
+  line-height: 1.4;
+}
+
+/* ─── Invite Card (card_info with UserProfile) ───────── */
+.invite-card {
+  flex-shrink: 0;
+  width: 316px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.user-profile-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.user-profile-row img {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.user-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-default);
+  white-space: nowrap;
+}
+
+.invite-msg {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--color-text-default);
+  white-space: nowrap;
+}
+
+/* ─── CTA Section ────────────────────────────────────── */
+.content-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 32px 16px;
+  width: 100%;
+}
+
+.cta-text {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-text-default);
+  text-align: center;
+  white-space: nowrap;
+  line-height: 1.4;
+}
+
+.cta-btn {
+  background: var(--color-bg-action-primary);
+  color: var(--color-text-on-action);
+  border-radius: 4px;
+  padding: 0 12px;
+  height: 32px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: 'Pretendard', sans-serif;
+  line-height: 1.4;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* ─── Bottom Navigation ──────────────────────────────── */
+.bottom-nav {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 14px;
+  background: var(--color-bg-default);
+  border-top: 0.8px solid var(--color-stroke-default);
+  flex-shrink: 0;
+}
+
+.tab-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+  height: 100%;
+}
+
+.tab-icon {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.tab-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.tab-icon-profile img {
+  width: 16px;
+  height: 16px;
+}
+
+.tab-label {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--color-text-disabled);
+  line-height: 1.4;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.tab-label.active {
+  color: var(--color-text-default);
+}
+
+/* ─── Gesture Bar ────────────────────────────────────── */
+.gesture-bar {
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-bg-default);
+  flex-shrink: 0;
+}
+
+.gesture-handle {
+  width: 108px;
+  height: 4px;
+  background: var(--color-text-default);
+  border-radius: 12px;
+}
