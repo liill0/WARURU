@@ -1756,6 +1756,7 @@ body {
 #screen-invites {
   display: flex;
   flex-direction: column;
+  padding: 24px 0;
 }
 .al01-body {
   flex: 1;
@@ -1875,7 +1876,7 @@ body {
 
 .al01-btn-area {
   position: absolute;
-  bottom: 0;
+  bottom: 24px;
   left: 0;
   right: 0;
   padding: 20px 16px;
