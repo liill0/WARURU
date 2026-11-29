@@ -10,16 +10,10 @@
 
   <div class="app">
 
-        <!-- ① Status Bar -->
-        <div class="status-bar">
-          <span class="status-time">9:30</span>
-          <img class="status-icons" src="assets/icons/icon-status.svg" alt="">
-        </div>
-
         <!-- ② App Bar -->
         <div class="app-bar">
           <span class="app-title">홈</span>
-          <div class="notification-btn">
+          <div class="notification-btn" id="notification-btn">
             <img src="assets/icons/icon-bell.svg" alt="알림">
             <span class="notification-dot"></span>
           </div>
@@ -41,11 +35,18 @@
                 <div class="recommended-wrap">
                   <div class="recommended-card">
                     <!-- Main Concert Image -->
-                    <div class="recommended-img-wrap">
-                      <img class="main-img" src="assets/images/banner-main.png" alt="제55회 라이브클럽데이">
-                      <img class="overlay-img" src="assets/images/banner-overlay.png" alt="">
-                      <div class="slider-dots">
-                        <img src="assets/icons/icon-slider-dots.svg" alt="">
+                    <div class="recommended-img-wrap card-flipper" id="main-card-flipper">
+                      <div class="card-flip-inner">
+                        <div class="card-face card-front">
+                          <img class="main-img" src="assets/images/banner-main.png" alt="제55회 라이브클럽데이">
+                          <img class="overlay-img" src="assets/images/banner-overlay.png" alt="">
+                          <div class="slider-dots">
+                            <img src="assets/icons/icon-slider-dots.svg" alt="">
+                          </div>
+                        </div>
+                        <div class="card-face card-back">
+                          <img src="assets/images/ha-hyunsang.png" alt="">
+                        </div>
                       </div>
                     </div>
                     <!-- Card Info -->
@@ -60,6 +61,12 @@
                           <img src="assets/icons/icon-star.svg" alt="">
                           <span>4.3</span>
                         </span>
+                      </div>
+                      <div class="home-bubble">
+                        <div class="home-bubble-inner">
+                          <img src="assets/icons/icon-user-circle.svg" class="bubble-avatar" alt="">
+                          <span class="bubble-text">밤지님이 이 콘텐츠를 기록했어요</span>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -198,7 +205,7 @@
               <div class="page-title">
                 <div class="page-title-row">
                   <h2 class="section-title">공동기록 초대장</h2>
-                  <div class="arrow-btn">
+                  <div class="arrow-btn" id="invite-arrow-btn">
                     <img class="arrow-icon" src="assets/icons/icon-arrow.svg" alt="">
                   </div>
                 </div>
@@ -392,8 +399,7 @@
 
           </div><!-- /sections-container -->
 
-          <!-- Bottom spacer (bottom-nav + gesture-bar 높이만큼) -->
-          <div style="height: 20px;"></div>
+          <div style="height: 8px;"></div>
 
         </div><!-- /scroll-content #screen-home -->
 
@@ -431,10 +437,494 @@
           </div>
         </div>
 
-        <!-- ⑤ Gesture Bar -->
-        <div class="gesture-bar">
-          <div class="gesture-handle"></div>
+    <!-- ── Genre Bottom Sheet ──────────────────────────── -->
+    <div class="sheet-overlay" id="genre-sheet-overlay">
+      <div class="bottom-sheet">
+        <div class="sheet-handle-row"><div class="sheet-handle"></div></div>
+        <div class="genre-row" data-genre="콘서트">
+          <div class="genre-icon"><img src="assets/icons/icon-genre-concert.svg" alt=""></div>
+          <span class="genre-label">콘서트</span>
         </div>
+        <div class="genre-row" data-genre="애니메이션">
+          <div class="genre-icon"><img src="assets/icons/icon-genre-anime.svg" alt=""></div>
+          <span class="genre-label">애니메이션</span>
+        </div>
+        <div class="genre-row" data-genre="영화">
+          <div class="genre-icon"><img src="assets/icons/icon-genre-movie.svg" alt=""></div>
+          <span class="genre-label">영화</span>
+        </div>
+        <div class="genre-row" data-genre="시리즈">
+          <div class="genre-icon"><img src="assets/icons/icon-genre-series.svg" alt=""></div>
+          <span class="genre-label">시리즈</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── WRIT_CC_01_00_P: 장르 검색 ────────────────── -->
+    <div class="full-screen" id="screen-search">
+      <div class="writ-appbar">
+        <div class="back-btn" id="search-back"><img src="assets/icons/icon-back.svg" alt="뒤로"></div>
+        <span class="writ-appbar-title">기록 시작하기</span>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-track"><div class="progress-fill" style="width:25%"></div></div>
+      </div>
+      <div class="writ-scroll">
+        <div class="writ-container">
+          <p class="writ-title" id="search-screen-title">기록할 영화를 선택해 주세요</p>
+          <div class="search-field">
+            <img src="assets/icons/icon-search.svg" alt="">
+            <input type="text" id="search-input" placeholder="영화 제목을 입력해 주세요">
+          </div>
+        </div>
+        <div class="search-results" id="search-results"></div>
+      </div>
+      <div class="bottom-btn-area">
+        <button class="btn-writ disabled" id="search-next-btn">다음</button>
+      </div>
+    </div>
+
+    <!-- ── WRIT_CC_02_02_P: 친구 선택 ────────────────── -->
+    <div class="full-screen" id="screen-friends">
+      <div class="writ-appbar">
+        <div class="back-btn" id="friends-back"><img src="assets/icons/icon-back.svg" alt="뒤로"></div>
+        <span class="writ-appbar-title">기록 시작하기</span>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-track"><div class="progress-fill" style="width:75%"></div></div>
+      </div>
+      <div class="writ-scroll">
+        <div class="writ-container">
+          <p class="writ-title">기록에 초대할 친구를 선택해주세요</p>
+          <div class="search-field">
+            <img src="assets/icons/icon-search.svg" alt="">
+            <input type="text" placeholder="닉네임 또는 아이디로 친구를 검색해보세요">
+          </div>
+        </div>
+        <div class="friends-count-row">
+          <span class="friends-count" id="friends-count">0/4</span>
+        </div>
+        <div class="friend-list">
+          <div class="friend-row" data-id="0">
+            <div class="friend-avatar"><img src="assets/icons/icon-user-circle.svg" alt=""></div>
+            <div class="friend-info">
+              <span class="friend-name">밍밍이</span>
+              <span class="friend-id">@mingming222222</span>
+            </div>
+            <div class="friend-check"><img src="assets/icons/icon-check.svg" alt=""></div>
+          </div>
+          <div class="friend-row" data-id="1">
+            <div class="friend-avatar"><img src="assets/icons/icon-user-circle.svg" alt=""></div>
+            <div class="friend-info">
+              <span class="friend-name">밍밍이</span>
+              <span class="friend-id">@mingming222222</span>
+            </div>
+            <div class="friend-check"><img src="assets/icons/icon-check.svg" alt=""></div>
+          </div>
+          <div class="friend-row" data-id="2">
+            <div class="friend-avatar"><img src="assets/icons/icon-user-circle.svg" alt=""></div>
+            <div class="friend-info">
+              <span class="friend-name">밍밍이</span>
+              <span class="friend-id">@mingming222222</span>
+            </div>
+            <div class="friend-check"><img src="assets/icons/icon-check.svg" alt=""></div>
+          </div>
+          <div class="friend-row" data-id="3">
+            <div class="friend-avatar"><img src="assets/icons/icon-user-circle.svg" alt=""></div>
+            <div class="friend-info">
+              <span class="friend-name">밍밍이</span>
+              <span class="friend-id">@mingming222222</span>
+            </div>
+            <div class="friend-check"><img src="assets/icons/icon-check.svg" alt=""></div>
+          </div>
+          <div class="friend-row" data-id="4">
+            <div class="friend-avatar"><img src="assets/icons/icon-user-circle.svg" alt=""></div>
+            <div class="friend-info">
+              <span class="friend-name">밍밍이</span>
+              <span class="friend-id">@mingming222222</span>
+            </div>
+            <div class="friend-check"><img src="assets/icons/icon-check.svg" alt=""></div>
+          </div>
+        </div>
+      </div>
+      <!-- Snackbar -->
+      <div class="snackbar-wrap hidden" id="friends-snackbar">
+        <div class="snackbar">
+          <span class="snackbar-text">최대 4명까지 초대할 수 있어요!</span>
+          <span class="snackbar-confirm" id="snackbar-confirm">확인</span>
+        </div>
+      </div>
+      <div class="bottom-btn-area">
+        <button class="btn-writ enabled" id="friends-next-btn">다음</button>
+      </div>
+    </div>
+
+    <!-- ── WRIT_WW_00_00_P: 글 에디터 ────────────────── -->
+    <div class="full-screen" id="screen-editor">
+      <div class="writ-appbar">
+        <div class="back-btn" id="editor-back"><img src="assets/icons/icon-back.svg" alt="뒤로"></div>
+        <div class="title-area">
+          <span class="writ-appbar-title">발행 설정</span>
+          <img class="arrow-sm" src="assets/icons/icon-chevron-down-sm.svg" alt="">
+        </div>
+        <span class="complete-btn">완료</span>
+      </div>
+      <div class="writ-scroll">
+        <!-- Profile row -->
+        <div class="editor-profile-row">
+          <div class="editor-avatar-stack" id="editor-avatar-stack"></div>
+          <span class="editor-profile-name" id="editor-profile-name"></span>
+        </div>
+        <div class="editor-divider"></div>
+        <!-- Rating row -->
+        <div class="editor-rating-row">
+          <div class="rating-label">
+            <span>평균 별점</span>
+            <img class="arrow-sm" src="assets/icons/icon-chevron-down-sm.svg" alt="">
+          </div>
+          <div class="star-rating">
+            <img src="assets/icons/icon-star-empty.svg" alt="">
+            <img src="assets/icons/icon-star-empty.svg" alt="">
+            <img src="assets/icons/icon-star-empty.svg" alt="">
+            <img src="assets/icons/icon-star-empty.svg" alt="">
+            <img src="assets/icons/icon-star-empty.svg" alt="">
+          </div>
+        </div>
+        <div class="editor-divider"></div>
+        <!-- Title -->
+        <div class="editor-title-wrap">
+          <div class="add-image-box"><img src="assets/icons/icon-add-image.svg" alt="이미지 추가"></div>
+          <div class="editor-title-text" contenteditable="true" data-placeholder="제목을 입력하세요"></div>
+        </div>
+        <!-- Selected content card (dynamic) -->
+        <div id="editor-content-card-wrap" class="editor-card-wrap" style="padding-bottom:16px;"></div>
+        <!-- Writing blocks (text + kit) -->
+        <div id="editor-blocks" class="editor-blocks"></div>
+      </div>
+      <!-- Keyboard Toolbar -->
+      <div class="editor-toolbar">
+        <div class="toolbar-left">
+          <div class="toolbar-icon"><img src="assets/icons/icon-camera.svg" alt="카메라"></div>
+          <div class="toolbar-icon"><img src="assets/icons/icon-text-t.svg" alt="텍스트"></div>
+          <div class="toolbar-icon"><img src="assets/icons/icon-color-text.svg" alt="색상"></div>
+          <div class="toolbar-icon"><img src="assets/icons/icon-align.svg" alt="정렬"></div>
+          <div class="toolbar-icon"><img src="assets/icons/icon-link.svg" alt="링크"></div>
+          <div class="toolbar-icon" id="toolbar-plus-btn"><img src="assets/icons/icon-plus-sm.svg" alt="추가"></div>
+        </div>
+        <div class="toolbar-icon"><img src="assets/icons/icon-keyboard.svg" alt="키보드"></div>
+      </div>
+    </div>
+
+    <!-- ── WRIT_WW_02_01/02_P: 작성 키트 ────────────────── -->
+    <div class="full-screen" id="screen-kit">
+      <div class="writ-appbar">
+        <div class="back-btn" id="kit-back"><img src="assets/icons/icon-back.svg" alt="뒤로"></div>
+        <span class="writ-appbar-title">작성 키트</span>
+        <div style="width:24px;"></div>
+      </div>
+      <div class="kit-tabs">
+        <div class="kit-tab active" data-tab="question">질문</div>
+        <div class="kit-tab" data-tab="quote">인용</div>
+        <div class="kit-tab" data-tab="ost">OST</div>
+      </div>
+      <!-- 질문 탭 -->
+      <div class="kit-content" id="kit-tab-question">
+        <div class="kit-list-row kit-block" data-block-type="question-custom" data-text="">
+          <div class="kit-row-plus"><img src="assets/icons/icon-plus-sm.svg" alt=""></div>
+          <span class="kit-row-label">직접 추가</span>
+        </div>
+        <div class="kit-list-row kit-block" data-block-type="question" data-text="가장 몰입했던 장면은?">
+          <span class="kit-row-label">가장 몰입했던 장면은?</span>
+        </div>
+        <div class="kit-list-row kit-block" data-block-type="question" data-text="가장 기억에 남는 대사는?">
+          <span class="kit-row-label">가장 기억에 남는 대사는?</span>
+        </div>
+        <div class="kit-list-row kit-block" data-block-type="question" data-text="가장 매력적으로 느껴졌던 인물은?">
+          <span class="kit-row-label">가장 매력적으로 느껴졌던 인물은?</span>
+        </div>
+        <div class="kit-list-row kit-block" data-block-type="question" data-text="예상하지 못했던 전개나 반전은?">
+          <span class="kit-row-label">예상하지 못했던 전개나 반전은?</span>
+        </div>
+        <div class="kit-list-row kit-block" data-block-type="question" data-text="다시 한번 보고 싶은 장면은?">
+          <span class="kit-row-label">다시 한번 보고 싶은 장면은?</span>
+        </div>
+        <div class="kit-list-row kit-block" data-block-type="question" data-text="특별히 기억에 남는 연출은?">
+          <span class="kit-row-label">특별히 기억에 남는 연출은?</span>
+        </div>
+        <div class="kit-list-row kit-block" data-block-type="question" data-text="결말을 보고 가장 먼저 떠오른 생각은?">
+          <span class="kit-row-label">결말을 보고 가장 먼저 떠오른 생각은?</span>
+        </div>
+        <div class="kit-list-row kit-block" data-block-type="question" data-text="영화를 통해 새롭게 생각하게 된 것은?">
+          <span class="kit-row-label">영화를 통해 새롭게 생각하게 된 것은?</span>
+        </div>
+        <div class="kit-list-row kit-block" data-block-type="question" data-text="이 영화를 추천하고 싶은 사람은?">
+          <span class="kit-row-label">이 영화를 추천하고 싶은 사람은?</span>
+        </div>
+        <div class="kit-list-row kit-block" data-block-type="question" data-text="이 영화를 한 문장으로 표현한다면?">
+          <span class="kit-row-label">이 영화를 한 문장으로 표현한다면?</span>
+        </div>
+      </div>
+      <!-- 인용 탭 -->
+      <div class="kit-content kit-hidden" id="kit-tab-quote">
+        <div class="kit-list-row kit-block" data-block-type="quote-custom" data-text="">
+          <div class="kit-row-plus"><img src="assets/icons/icon-plus-sm.svg" alt=""></div>
+          <span class="kit-row-label">직접 추가</span>
+        </div>
+        <!-- 큰따옴표 블록 -->
+        <div class="kit-block-card kit-block" data-block-type="quote-double">
+          <img class="qcard-open" src="assets/icons/icon-quote-open.svg" alt="">
+          <span class="qcard-placeholder">내용을 입력하세요</span>
+          <img class="qcard-close" src="assets/icons/icon-quote-close.svg" alt="">
+        </div>
+        <!-- 괄호 블록 -->
+        <div class="kit-block-card kit-block" data-block-type="quote-bracket">
+          <div class="qcard-bracket-inner">
+            <img src="assets/icons/icon-bracket-open.svg" alt="" style="width:8px;height:40px;flex-shrink:0;">
+            <span class="qcard-placeholder">내용을 입력하세요</span>
+            <img src="assets/icons/icon-bracket-close.svg" alt="" style="width:8px;height:40px;flex-shrink:0;">
+          </div>
+        </div>
+        <!-- 세로바 블록 -->
+        <div class="kit-block-card kit-block" data-block-type="quote-bar">
+          <div class="qcard-bar-inner">
+            <div class="qcard-bar"></div>
+            <span class="qcard-placeholder">내용을 입력하세요</span>
+          </div>
+        </div>
+        <!-- 말풍선 블록 -->
+        <div class="kit-block-card kit-block" data-block-type="quote-bubble">
+          <div class="qcard-bubble-inner">
+            <span class="qcard-placeholder qcard-bubble-text">내용을 입력하세요</span>
+          </div>
+          <img src="assets/icons/icon-bubble-tail.svg" alt="" class="qcard-bubble-tail">
+        </div>
+      </div>
+      <!-- OST 탭 -->
+      <div class="kit-content kit-hidden" id="kit-tab-ost">
+        <div class="kit-empty">준비 중이에요</div>
+      </div>
+    </div>
+
+    <!-- ── HOME_AL_00_00_P: 알림 ────────────────────────── -->
+    <div class="full-screen" id="screen-notifications">
+      <div class="writ-appbar">
+        <div class="back-btn" id="notif-back"><img src="assets/icons/icon-back.svg" alt="뒤로"></div>
+        <span class="writ-appbar-title">알림</span>
+      </div>
+      <div class="notif-invite-banner" id="notif-invite-banner">
+        <img class="notif-banner-icon" src="assets/icons/icon-write.svg" alt="">
+        <span class="notif-banner-text">공동기록 초대장</span>
+        <img class="notif-banner-arrow" src="assets/icons/icon-arrow.svg" alt="">
+      </div>
+      <div class="writ-scroll">
+        <div class="notif-list">
+          <div class="notif-item">
+            <div class="notif-avatar"><img src="assets/icons/icon-user-circle.svg" alt=""></div>
+            <div class="notif-content">
+              <span class="notif-text"><strong>와루루</strong>님이 나의 기록에 좋아요를 눌렀어요</span>
+              <span class="notif-time">1분 전</span>
+            </div>
+            <div class="notif-thumb"><img src="assets/images/banner-main.png" alt=""></div>
+          </div>
+          <div class="notif-item">
+            <div class="notif-avatar"><img src="assets/icons/icon-user-circle.svg" alt=""></div>
+            <div class="notif-content">
+              <span class="notif-text"><strong>와루루</strong>님이 나의 기록에 댓글을 달았어요</span>
+              <span class="notif-time">1분 전</span>
+            </div>
+            <div class="notif-thumb"><img src="assets/images/banner-main.png" alt=""></div>
+          </div>
+          <div class="notif-item">
+            <div class="notif-avatar"><img src="assets/icons/icon-user-circle.svg" alt=""></div>
+            <div class="notif-content">
+              <span class="notif-text"><strong>민지</strong>님이 친구 요청을 보냈어요</span>
+              <span class="notif-time">1분 전</span>
+              <div class="notif-action-row">
+                <button class="notif-btn notif-btn-primary">수락</button>
+              </div>
+            </div>
+          </div>
+          <div class="notif-item">
+            <div class="notif-avatar"><img src="assets/icons/icon-user-circle.svg" alt=""></div>
+            <div class="notif-content">
+              <span class="notif-text"><strong>밤지</strong>님이 친구 요청을 보냈어요</span>
+              <span class="notif-time">1분 전</span>
+              <div class="notif-action-row">
+                <button class="notif-btn notif-btn-secondary">프로필 보러가기</button>
+              </div>
+            </div>
+          </div>
+          <div class="notif-item">
+            <div class="notif-avatar notif-avatar-badge"><img src="assets/icons/icon-star-badge.svg" alt="" style="width:20px;height:20px;"></div>
+            <div class="notif-content">
+              <span class="notif-text">나의 기록이 오늘의 <strong>와루루</strong>에 선정되었어요!</span>
+              <span class="notif-time">2시간 전</span>
+            </div>
+            <div class="notif-thumb"><img src="assets/images/peak.png" alt=""></div>
+          </div>
+          <div class="notif-item">
+            <div class="notif-avatar"><img src="assets/icons/icon-user-circle.svg" alt=""></div>
+            <div class="notif-content">
+              <span class="notif-text"><strong>민지</strong>님과 기록을 시작하세요</span>
+              <span class="notif-time">3일 전</span>
+            </div>
+            <div class="notif-thumb"><img src="assets/images/dmz.png" alt=""></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── HOME_AL_01_00_P: 공동기록 초대장 ──────────────── -->
+    <div class="full-screen" id="screen-invites">
+      <div class="writ-appbar">
+        <div class="back-btn" id="invites-back"><img src="assets/icons/icon-back.svg" alt="뒤로"></div>
+        <span class="writ-appbar-title">공동기록 초대장</span>
+      </div>
+      <div class="al01-body">
+        <!-- 타이틀 -->
+        <div class="al01-title-area">
+          <p class="al01-title-line"><strong>밍밍이</strong> 님이</p>
+          <p class="al01-title-line">공동 기록에 초대했어요!</p>
+        </div>
+        <!-- 포스터 카드 목록 (가로 스크롤) -->
+        <div class="al01-card-list">
+          <div class="al01-poster-flipper" id="al01-card-1">
+            <div class="al01-flip-inner">
+              <!-- 앞면: poster1 -->
+              <div class="al01-face al01-face-front">
+                <img src="assets/images/al01-poster1.png" alt="">
+                <img src="assets/images/al01-poster1b.png" alt="">
+              </div>
+              <!-- 뒷면: poster2 -->
+              <div class="al01-face al01-face-back">
+                <img src="assets/images/al01-bg.png" alt="" class="p2-layer">
+                <img src="assets/images/al01-poster1.png" alt="" class="p2-layer">
+                <img src="assets/images/al01-poster1b.png" alt="" class="p2-layer">
+                <div class="p2-dim"></div>
+                <div class="p2-title-area">
+                  <div class="p2-title-container">
+                    <div class="p2-title">비긴 어게인 (Begin Again)</div>
+                    <div class="p2-caption">
+                      <img src="assets/icons/icon-star-shine.svg" alt="" class="p2-star">
+                      <span>영화</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="p2-info-area">
+                  <span class="p2-label">참여자</span>
+                  <div class="p2-body">
+                    <div class="p2-profile-row">
+                      <div class="p2-user-profile">
+                        <img src="assets/images/al01-profile-1.png" alt="" class="p2-avatar">
+                        <span class="p2-name">밍밍이</span>
+                        <span class="p2-handle">@mingming</span>
+                      </div>
+                      <div class="p2-chip p2-chip-active">작성중</div>
+                    </div>
+                    <div class="p2-profile-row">
+                      <div class="p2-user-profile">
+                        <img src="assets/images/al01-profile-2.png" alt="" class="p2-avatar">
+                        <span class="p2-name">한나</span>
+                        <span class="p2-handle">@duckhan23</span>
+                      </div>
+                      <div class="p2-chip p2-chip-active">작성중</div>
+                    </div>
+                    <div class="p2-profile-row">
+                      <div class="p2-user-profile">
+                        <img src="assets/images/al01-profile-3.png" alt="" class="p2-avatar">
+                        <span class="p2-name">밤토리</span>
+                        <span class="p2-handle">@bamtol_rb</span>
+                      </div>
+                      <div class="p2-chip p2-chip-pending">수락 대기중</div>
+                    </div>
+                    <div class="p2-profile-row">
+                      <div class="p2-user-profile">
+                        <img src="assets/images/al01-profile-4.png" alt="" class="p2-avatar">
+                        <span class="p2-name">강아지</span>
+                        <span class="p2-handle">@barkbark</span>
+                      </div>
+                      <div class="p2-chip p2-chip-done">작성 완료</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="al01-poster-flipper" id="al01-card-2">
+            <div class="al01-flip-inner">
+              <div class="al01-face al01-face-front">
+                <img src="assets/images/al01-poster1.png" alt="">
+                <img src="assets/images/al01-poster1b.png" alt="">
+              </div>
+              <div class="al01-face al01-face-back">
+                <img src="assets/images/al01-bg.png" alt="" class="p2-layer">
+                <img src="assets/images/al01-poster1.png" alt="" class="p2-layer">
+                <img src="assets/images/al01-poster1b.png" alt="" class="p2-layer">
+                <div class="p2-dim"></div>
+                <div class="p2-title-area">
+                  <div class="p2-title-container">
+                    <div class="p2-title">비긴 어게인 (Begin Again)</div>
+                    <div class="p2-caption">
+                      <img src="assets/icons/icon-star-shine.svg" alt="" class="p2-star">
+                      <span>영화</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="p2-info-area">
+                  <span class="p2-label">참여자</span>
+                  <div class="p2-body">
+                    <div class="p2-profile-row">
+                      <div class="p2-user-profile">
+                        <img src="assets/images/al01-profile-1.png" alt="" class="p2-avatar">
+                        <span class="p2-name">밍밍이</span>
+                        <span class="p2-handle">@mingming</span>
+                      </div>
+                      <div class="p2-chip p2-chip-active">작성중</div>
+                    </div>
+                    <div class="p2-profile-row">
+                      <div class="p2-user-profile">
+                        <img src="assets/images/al01-profile-2.png" alt="" class="p2-avatar">
+                        <span class="p2-name">한나</span>
+                        <span class="p2-handle">@duckhan23</span>
+                      </div>
+                      <div class="p2-chip p2-chip-active">작성중</div>
+                    </div>
+                    <div class="p2-profile-row">
+                      <div class="p2-user-profile">
+                        <img src="assets/images/al01-profile-3.png" alt="" class="p2-avatar">
+                        <span class="p2-name">밤토리</span>
+                        <span class="p2-handle">@bamtol_rb</span>
+                      </div>
+                      <div class="p2-chip p2-chip-pending">수락 대기중</div>
+                    </div>
+                    <div class="p2-profile-row">
+                      <div class="p2-user-profile">
+                        <img src="assets/images/al01-profile-4.png" alt="" class="p2-avatar">
+                        <span class="p2-name">강아지</span>
+                        <span class="p2-handle">@barkbark</span>
+                      </div>
+                      <div class="p2-chip p2-chip-done">작성 완료</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- 툴팁 칩 -->
+        <div class="al01-tooltip">
+          <img src="assets/icons/icon-tooltip-arrow.svg" alt="" class="al01-tooltip-arrow">
+          <div class="al01-chip">작성 중인 친구 2명이 있어요</div>
+        </div>
+      </div>
+      <!-- 하단 버튼 -->
+      <div class="al01-btn-area">
+        <div class="al01-btn-row">
+          <button class="al01-btn al01-btn-decline">거절</button>
+          <button class="al01-btn al01-btn-accept">수락</button>
+        </div>
+      </div>
+    </div>
 
   </div><!-- /app -->
 
