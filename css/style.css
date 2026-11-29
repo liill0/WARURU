@@ -1797,13 +1797,15 @@ body {
   scrollbar-width: none;
   align-items: center;
   width: 100%;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: 16px;
 }
 .al01-card-list::-webkit-scrollbar { display: none; }
 
 .al01-poster-flipper {
   flex-shrink: 0;
-  width: 340px;
-  height: 453px;
+  width: calc(100vw - 44px);
+  aspect-ratio: 316 / 421;
   border-radius: 8px;
   border: 1px solid var(--color-stroke-default);
   background: var(--color-bg-subtle);
@@ -1812,6 +1814,7 @@ body {
   perspective: 1000px;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
+  scroll-snap-align: start;
 }
 .al01-body.is-flipping {
   overflow: visible;
