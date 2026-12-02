@@ -62,12 +62,6 @@
                           <span>4.3</span>
                         </span>
                       </div>
-                      <div class="home-bubble">
-                        <div class="home-bubble-inner">
-                          <img src="assets/icons/icon-user-circle.svg" class="bubble-avatar" alt="">
-                          <span class="bubble-text">밤지님이 이 콘텐츠를 기록했어요</span>
-                        </div>
-                      </div>
                     </div>
                   </div>
                 </div>
@@ -612,6 +606,44 @@
           <div class="toolbar-icon" id="toolbar-plus-btn"><img src="assets/icons/icon-plus-sm.svg" alt="추가"></div>
         </div>
         <div class="toolbar-icon"><img src="assets/icons/icon-keyboard.svg" alt="키보드"></div>
+      </div>
+
+      <!-- ── Star Rating Bottom Sheet ──────────────────── -->
+      <div class="sheet-overlay" id="star-sheet-overlay">
+        <div class="bottom-sheet">
+          <div id="star-wrap" class="star-wrap">
+            <!-- Star_B: 별점 입력 -->
+            <div id="star-input">
+              <div class="sheet-handle-row"><div class="sheet-handle"></div></div>
+              <div class="star-sheet-title">별점</div>
+              <div id="star-drag-row" class="star-drag-row">
+                <div class="star-drag-star"><img src="assets/icons/icon-star-empty.svg" alt="★"></div>
+                <div class="star-drag-star"><img src="assets/icons/icon-star-empty.svg" alt="★"></div>
+                <div class="star-drag-star"><img src="assets/icons/icon-star-empty.svg" alt="★"></div>
+                <div class="star-drag-star"><img src="assets/icons/icon-star-empty.svg" alt="★"></div>
+                <div class="star-drag-star"><img src="assets/icons/icon-star-empty.svg" alt="★"></div>
+              </div>
+              <div class="star-confirm-area">
+                <button class="btn-writ disabled" id="star-confirm-btn">확인</button>
+              </div>
+            </div>
+            <!-- Star: 별점 결과 -->
+            <div id="star-result" style="display:none">
+              <div class="sheet-handle-row"><div class="sheet-handle"></div></div>
+              <div class="star-sheet-title">별점</div>
+              <div class="star-avg-row">
+                <div class="star-avg-info">
+                  <span class="star-avg-label">평균 별점</span>
+                  <span class="star-avg-count" id="star-avg-count"></span>
+                </div>
+                <div class="star-sm-row" id="star-avg-stars"></div>
+              </div>
+              <div class="star-section-heading">개인 별점</div>
+              <div id="star-person-list"></div>
+              <div class="star-gesture-bar"></div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 

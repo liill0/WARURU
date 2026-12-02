@@ -276,9 +276,11 @@ function setupQBlock(block) {
     e.stopPropagation();
     block.remove();
   });
-  block.querySelector('.q-answer').addEventListener('blur', () => {
-    if (!block.querySelector('.q-answer').textContent.trim()) block.remove();
+  const qAnswer = block.querySelector('.q-answer');
+  qAnswer.addEventListener('blur', () => {
+    if (!qAnswer.textContent.trim()) block.remove();
   });
+  qAnswer.addEventListener('input', () => scrollBlockIntoView(qAnswer));
   block.addEventListener('dragstart', e => {
     if (e.target.isContentEditable || e.target.closest('[contenteditable]')) { e.preventDefault(); return; }
     dragSrc = block; block.classList.add('dragging'); e.dataTransfer.effectAllowed = 'move';
@@ -297,6 +299,7 @@ function setupQBlock(block) {
     block.dataset.dropPos === 'before' ? c.insertBefore(dragSrc, block) : c.insertBefore(dragSrc, block.nextSibling);
     clearDragOver();
   });
+  setupBlockTouchDrag(block);
 }
 
 function blockInnerHTML(type, text) {
@@ -335,6 +338,17 @@ function blockInnerHTML(type, text) {
 }
 
 /* ── Block lifecycle ──────────────────────────────────── */
+function scrollBlockIntoView(el) {
+  const scroller = document.querySelector('#screen-editor .writ-scroll');
+  if (!scroller) return;
+  const toolbar = document.querySelector('#screen-editor .editor-toolbar');
+  const toolbarTop = toolbar ? toolbar.getBoundingClientRect().top : window.innerHeight;
+  const bottom = el.closest('.editor-block')?.getBoundingClientRect().bottom ?? el.getBoundingClientRect().bottom;
+  const gap = 120;
+  const overflow = bottom - (toolbarTop - gap);
+  if (overflow > 0) scroller.scrollTop += overflow;
+}
+
 function setupBlock(block) {
   const inner = block.querySelector('.block-inner');
   const editables = block.querySelectorAll('[contenteditable]');
@@ -353,6 +367,7 @@ function setupBlock(block) {
       inner.classList.remove('textbox-zero', 'textbox-done');
       inner.classList.add('textbox-editing');
     });
+    el.addEventListener('input', () => scrollBlockIntoView(el));
     el.addEventListener('blur', () => {
       /* 같은 블록 내 다른 editable로 이동하는 경우 무시 */
       requestAnimationFrame(() => {
@@ -414,6 +429,7 @@ function setupBlock(block) {
     }
     clearDragOver();
   });
+  setupBlockTouchDrag(block);
 }
 
 let dragSrc = null;
@@ -424,7 +440,97 @@ function clearDragOver() {
   });
 }
 
-function addBlock(type, text) {
+/* ── Touch drag for blocks (mobile) ───────────────── */
+let tdBlock = null, tdClone = null, tdOffY = 0;
+
+function startTouchDrag(block, touch) {
+  if (tdBlock) return; // already dragging
+  const rect = block.getBoundingClientRect();
+  tdBlock = block;
+  tdOffY  = touch.clientY - rect.top;
+
+  const clone = block.cloneNode(true);
+  Object.assign(clone.style, {
+    position: 'fixed', top: rect.top + 'px', left: rect.left + 'px',
+    width: rect.width + 'px', zIndex: '999', opacity: '0.9',
+    pointerEvents: 'none', boxShadow: '0 6px 24px rgba(0,0,0,0.14)',
+    transform: 'scale(1.02)', transition: 'none',
+  });
+  document.body.appendChild(clone);
+  tdClone = clone;
+  block.style.opacity = '0.2';
+  block.style.pointerEvents = 'none';
+
+  document.addEventListener('touchmove', onTouchDragMove, { passive: false });
+  document.addEventListener('touchend', onTouchDragEnd, { once: true });
+}
+
+function onTouchDragMove(e) {
+  if (!tdBlock) return;
+  e.preventDefault();
+  const touch = e.touches[0];
+  tdClone.style.top = (touch.clientY - tdOffY) + 'px';
+
+  clearDragOver();
+  const siblings = [...document.querySelectorAll('#editor-blocks > .editor-block')]
+    .filter(b => b !== tdBlock);
+  for (let i = 0; i < siblings.length; i++) {
+    const b = siblings[i];
+    const br = b.getBoundingClientRect();
+    if (touch.clientY < br.top + br.height / 2) {
+      b.classList.add('drag-over-top'); break;
+    }
+    if (i === siblings.length - 1) b.classList.add('drag-over-bottom');
+  }
+  /* 엣지 스크롤 */
+  const sc = document.querySelector('#screen-editor .writ-scroll');
+  if (sc) {
+    const sr = sc.getBoundingClientRect();
+    if (touch.clientY < sr.top + 70)      sc.scrollTop -= 6;
+    else if (touch.clientY > sr.bottom - 90) sc.scrollTop += 6;
+  }
+}
+
+function onTouchDragEnd() {
+  if (!tdBlock) return;
+  document.removeEventListener('touchmove', onTouchDragMove);
+  const container = document.getElementById('editor-blocks');
+  const siblings  = [...container.querySelectorAll('.editor-block')].filter(b => b !== tdBlock);
+  for (const b of siblings) {
+    if (b.classList.contains('drag-over-top'))    { container.insertBefore(tdBlock, b); break; }
+    if (b.classList.contains('drag-over-bottom')) { container.insertBefore(tdBlock, b.nextSibling); break; }
+  }
+  tdBlock.style.opacity = '';
+  tdBlock.style.pointerEvents = '';
+  tdClone?.remove();
+  clearDragOver();
+  tdBlock = null; tdClone = null;
+}
+
+function setupBlockTouchDrag(block) {
+  let pendingY = null;
+  block.addEventListener('touchstart', e => {
+    if (e.target.isContentEditable ||
+        e.target.closest('[contenteditable]') ||
+        e.target.closest('.textbox-del-btn')) return;
+    pendingY = e.touches[0].clientY;
+    const check = ev => {
+      if (pendingY === null) return;
+      if (Math.abs(ev.touches[0].clientY - pendingY) > 8) {
+        pendingY = null;
+        document.removeEventListener('touchmove', check);
+        startTouchDrag(block, ev.touches[0]);
+      }
+    };
+    document.addEventListener('touchmove', check, { passive: true });
+    document.addEventListener('touchend', () => {
+      pendingY = null;
+      document.removeEventListener('touchmove', check);
+    }, { once: true });
+  }, { passive: true });
+}
+
+function addBlock(type, text, autoFocus = false) {
   if (type === 'question') { addQuestionBlock(text); return; }
   const inner = blockInnerHTML(type, text);
   if (!inner) return;
@@ -435,6 +541,14 @@ function addBlock(type, text) {
   container.insertAdjacentHTML('beforeend', html);
   const block = container.lastElementChild;
   setupBlock(block);
+  if (autoFocus) {
+    const blockInnerEl = block.querySelector('.block-inner');
+    blockInnerEl.classList.remove('textbox-zero');
+    blockInnerEl.classList.add('textbox-editing');
+    const ce = block.querySelector('[contenteditable]');
+    ce?.focus();
+    if (ce) scrollBlockIntoView(ce);
+  }
 }
 
 document.querySelectorAll('.kit-block').forEach(el => {
@@ -446,7 +560,7 @@ document.querySelectorAll('.kit-block').forEach(el => {
 
 /* ── 에디터 빈 공간 탭 → 텍스트 블록 생성 ────────────── */
 document.getElementById('editor-blocks').addEventListener('click', e => {
-  if (e.target === e.currentTarget) addBlock('text', '');
+  if (e.target === e.currentTarget) addBlock('text', '', true);
 });
 document.querySelector('#screen-editor .writ-scroll').addEventListener('click', e => {
   /* editor-blocks 아래 빈 스크롤 영역 탭 */
@@ -456,7 +570,7 @@ document.querySelector('#screen-editor .writ-scroll').addEventListener('click', 
       !e.target.closest('.editor-profile-row') &&
       !e.target.closest('.editor-rating-row') &&
       !e.target.closest('.editor-divider')) {
-    addBlock('text', '');
+    addBlock('text', '', true);
   }
 });
 
@@ -514,3 +628,139 @@ document.querySelectorAll('.al01-poster-flipper').forEach(card => {
     setTimeout(cleanup, 700);
   });
 });
+
+/* ── Star Rating Bottom Sheet ────────────────────── */
+let userRating = 0;
+let starRating  = 0;
+let isStarDragging = false;
+
+const starOverlay  = document.getElementById('star-sheet-overlay');
+const starDragRow  = document.getElementById('star-drag-row');
+
+function openStarSheet() {
+  if (userRating > 0) {
+    /* 이미 별점 입력 완료 → 결과 뷰 바로 표시 */
+    buildStarResultView();
+    document.getElementById('star-input').style.display  = 'none';
+    document.getElementById('star-result').style.display = '';
+    document.getElementById('star-wrap').classList.add('show-result');
+  } else {
+    /* 최초 — 입력 뷰 */
+    document.getElementById('star-wrap').classList.remove('show-result');
+    document.getElementById('star-input').style.display  = '';
+    document.getElementById('star-result').style.display = 'none';
+    starRating = 0;
+    renderDragStars(0);
+  }
+  starOverlay.classList.add('active');
+}
+starOverlay.addEventListener('click', e => {
+  if (e.target === starOverlay) starOverlay.classList.remove('active');
+});
+document.querySelector('#screen-editor .editor-rating-row')
+  .addEventListener('click', openStarSheet);
+
+function getStarX(e) {
+  return e.touches ? e.touches[0].clientX : e.clientX;
+}
+function calcStarRating(x) {
+  const rect = starDragRow.getBoundingClientRect();
+  return Math.max(0.5, Math.min(5, Math.round(((x - rect.left) / 48) * 2) / 2));
+}
+function renderDragStars(rating) {
+  starDragRow.querySelectorAll('.star-drag-star img').forEach((img, i) => {
+    const v = i + 1;
+    img.src = rating >= v        ? 'assets/icons/icon-star-full.svg'
+            : rating >= v - 0.5  ? 'assets/icons/icon-star-half.svg'
+            :                      'assets/icons/icon-star-empty.svg';
+  });
+  const btn = document.getElementById('star-confirm-btn');
+  if (btn) btn.className = rating > 0 ? 'btn-writ enabled' : 'btn-writ disabled';
+}
+function starsHTML(rating) {
+  return Array.from({length: 5}, (_, i) => {
+    const v = i + 1;
+    const src = rating >= v        ? 'assets/icons/icon-star-full.svg'
+              : rating >= v - 0.5  ? 'assets/icons/icon-star-half.svg'
+              :                      'assets/icons/icon-star-empty.svg';
+    return `<img src="${src}" width="24" height="24" alt="">`;
+  }).join('');
+}
+
+function handleStarTouchMove(e) {
+  if (!isStarDragging) return;
+  starRating = calcStarRating(getStarX(e));
+  renderDragStars(starRating);
+  e.preventDefault();
+}
+starDragRow.addEventListener('mousedown', e => {
+  isStarDragging = true;
+  starRating = calcStarRating(e.clientX);
+  renderDragStars(starRating);
+});
+starDragRow.addEventListener('touchstart', e => {
+  isStarDragging = true;
+  starRating = calcStarRating(getStarX(e));
+  renderDragStars(starRating);
+  document.addEventListener('touchmove', handleStarTouchMove, { passive: false });
+  e.preventDefault();
+}, { passive: false });
+document.addEventListener('mousemove', e => {
+  if (!isStarDragging) return;
+  starRating = calcStarRating(e.clientX);
+  renderDragStars(starRating);
+});
+document.addEventListener('mouseup', () => {
+  if (!isStarDragging) return;
+  isStarDragging = false;
+  /* 드래그 종료만 — 버튼 클릭으로 확정 */
+});
+document.addEventListener('touchend', () => {
+  if (!isStarDragging) return;
+  isStarDragging = false;
+  document.removeEventListener('touchmove', handleStarTouchMove);
+  /* 드래그 종료만 — 버튼 클릭으로 확정 */
+});
+
+document.getElementById('star-confirm-btn').addEventListener('click', () => {
+  if (starRating > 0) confirmStarRating();
+});
+
+function buildStarResultView() {
+  const friends = [...document.querySelectorAll('#screen-friends .friend-row.selected')];
+  document.getElementById('star-avg-count').textContent = `${1 + friends.length}명 참여`;
+  document.getElementById('star-avg-stars').innerHTML   = starsHTML(userRating);
+  let html = `
+    <div class="star-person-row">
+      <div class="star-person-info">
+        <div class="star-person-avatar"><img src="assets/images/profile-editor.png" alt="나"></div>
+        <span class="star-person-name">김밤지</span>
+      </div>
+      <div class="star-sm-row">${starsHTML(userRating)}</div>
+    </div>`;
+  friends.forEach(row => {
+    const name = row.querySelector('.friend-name')?.textContent || '친구';
+    const src  = row.querySelector('.friend-avatar img')?.getAttribute('src')
+              || 'assets/icons/icon-user-circle.svg';
+    html += `
+    <div class="star-person-row">
+      <div class="star-person-info">
+        <div class="star-person-avatar"><img src="${src}" alt="${name}"></div>
+        <span class="star-person-name">${name}</span>
+      </div>
+      <div class="star-sm-row">${starsHTML(0)}</div>
+    </div>`;
+  });
+  document.getElementById('star-person-list').innerHTML = html;
+}
+
+function confirmStarRating() {
+  userRating = starRating;
+  document.querySelector('#screen-editor .star-rating').innerHTML = starsHTML(userRating);
+  buildStarResultView();
+  document.getElementById('star-input').style.display  = 'none';
+  document.getElementById('star-result').style.display = '';
+  requestAnimationFrame(() => {
+    document.getElementById('star-wrap').classList.add('show-result');
+  });
+}
