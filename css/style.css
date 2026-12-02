@@ -52,11 +52,11 @@ body {
 
 /* ─── App Bar ────────────────────────────────────────── */
 .app-bar {
-  height: 98px;
+  height: 54px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 44px 16px 0;
+  padding: 0 16px;
   background: var(--color-bg-default);
   flex-shrink: 0;
 }
@@ -510,7 +510,7 @@ body {
 
 /* ─── Bottom Navigation ──────────────────────────────── */
 .bottom-nav {
-  height: 98px;
+  height: 64px;
   display: flex;
   align-items: flex-start;
   justify-content: center;
@@ -565,6 +565,10 @@ body {
 .tab-label.active {
   color: var(--color-text-default);
   font-weight: 600;
+}
+
+.tab-item.active .tab-icon img {
+  filter: brightness(0);
 }
 
 /* ─── Full Screen Overlays ───────────────────────────── */
@@ -1773,7 +1777,6 @@ body {
 #screen-invites {
   display: flex;
   flex-direction: column;
-  padding: 24px 0;
 }
 .al01-body {
   flex: 1;
@@ -1811,7 +1814,7 @@ body {
   display: flex;
   gap: 8px;
   overflow-x: auto;
-  padding: 24px 16px;
+  padding: 0 16px;
   scrollbar-width: none;
   align-items: center;
   width: 100%;
@@ -1893,7 +1896,7 @@ body {
 
 .al01-btn-area {
   position: absolute;
-  bottom: 24px;
+  bottom: 0;
   left: 0;
   right: 0;
   padding: 20px 16px;

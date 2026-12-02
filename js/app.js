@@ -48,11 +48,21 @@ function closeSheet() { sheetOverlay.classList.remove('active'); }
 sheetOverlay.addEventListener('click', e => { if (e.target === sheetOverlay) closeSheet(); });
 
 /* ── Tab bar ─────────────────────────────────────────── */
-document.querySelectorAll('.tab-item').forEach((item, idx) => {
+function setActiveTab(item) {
+  document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-label').forEach(l => l.classList.remove('active'));
+  item.classList.add('active');
+  item.querySelector('.tab-label')?.classList.add('active');
+}
+
+const tabItems = document.querySelectorAll('.tab-item');
+tabItems.forEach((item, idx) => {
   item.addEventListener('click', () => {
-    document.querySelectorAll('.tab-label').forEach(l => l.classList.remove('active'));
-    item.querySelector('.tab-label')?.classList.add('active');
-    if (idx === 2) openSheet();
+    if (idx === 2) {
+      openSheet();
+    } else {
+      setActiveTab(item);
+    }
   });
 });
 
